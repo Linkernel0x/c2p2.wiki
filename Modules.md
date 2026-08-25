@@ -5,10 +5,10 @@ Here are the modules currently available in **c2p2**, more are coming soon! :D
 If you want to suggest a module, feel free to open an issue on GitHub, I'll try by best to add it if i like it but an addition isn't guaranteed.
 
 Modules are divided into different categories:
-- **Encoding** (and decoding) - everything related to data formats and encodes
-- **Encryption** (and decryption) - everything related to ciphers and cryptography
-- **Files** - everything related to file operations
-- **Hashing** - everything related to hash functions
+- **[Encoding](#encoding)** (and decoding) - everything related to data formats and encodes
+- **[Encryption](#encryption)** (and decryption) - everything related to ciphers and cryptography
+- **[Files](#files)** - everything related to file operations
+- **[Hashing](#hashing)** - everything related to hash functions
 
 ## Encoding
 Modules: **[base64](#base64)**, **[hex](#hex)**, **[url](#url)**, **[html](#html)**, **[binary](#binary)**
@@ -36,6 +36,7 @@ add 2 base64 decode
 **External References:**
 - [Base64 - Wikipedia](https://en.wikipedia.org/wiki/Base64)
 
+---
 ### Binary
 - **Module Name**: `binary`
 - **Actions**: `encode`, `decode`
@@ -60,6 +61,7 @@ add 2 binary decode --delimiter=_
 - [Binary code - Wikipedia](https://en.wikipedia.org/wiki/Binary_code)
 - [Binary numeral system - Wikipedia](https://en.wikipedia.org/wiki/Binary_numeral_system)
 
+---
 ### Hex
 - **Module Name**: `hex`
 - **Actions**: `encode`, `decode`
@@ -83,6 +85,7 @@ add 2 hex decode --uppercase=true --delimiter=-
 **External References:**
 - [Hexadecimal - Wikipedia](https://en.wikipedia.org/wiki/Hexadecimal)
 
+---
 ### Html
 - **Module Name**: `html`
 - **Actions**: `encode`, `decode`
@@ -107,6 +110,7 @@ add 2 html decode --format=0
 - [HTML - Wikipedia](https://en.wikipedia.org/wiki/HTML)
 - [HTML character entity references - Wikipedia](https://en.wikipedia.org/wiki/List_of_XML_and_HTML_character_entity_references)
 
+---
 ### URL
 - **Module Name**: `url`
 - **Actions**: `encode`, `decode`
@@ -133,7 +137,7 @@ add 2 url decode
 - [Uniform Resource Locator - Wikipedia](https://en.wikipedia.org/wiki/Uniform_Resource_Locator)
 
 ## Encryption
-Modules: **[rot13](#rot13)**, **[rot47](#rot47)**, **[rot8000](#rot8000)**, **[caesar_box](#caesar_box)**, **[vigenere](#vigenere)**, **[enigma](#enigma)**
+Modules: **[rot13](#rot13)**, **[rot47](#rot47)**, **[rot8000](#rot8000)**, **[caesar_box](#caesar box)**, **[vigenere](#Vigenère)**, **[enigma](#enigma)**, **[aes](#aes)**
 
 ### ROT13
 - **Module Name**: `rot13`
@@ -160,6 +164,7 @@ add 2 rot13 decrypt --shift=13
 - [ROT13 - Wikipedia](https://en.wikipedia.org/wiki/ROT13)
 - [Caesar cipher - Wikipedia](https://en.wikipedia.org/wiki/Caesar_cipher)
 
+---
 ### ROT47
 - **Module Name**: `rot47`
 - **Actions**: `encrypt`, `decrypt`
@@ -184,6 +189,7 @@ add 2 rot47 decrypt --shift=47
 - [ROT47 - Wikipedia](https://en.wikipedia.org/wiki/ROT13#Variants_and_combinations)
 - [ASCII - Wikipedia](https://en.wikipedia.org/wiki/ASCII)
 
+---
 ### ROT8000
 - **Module Name**: `rot8000`
 - **Actions**: `encrypt`, `decrypt`
@@ -207,6 +213,7 @@ add 2 rot8000 decrypt
 - [ROT8000 - Wikipedia](https://en.wikipedia.org/wiki/ROT13#Variants_and_combinations)
 - [UTF-8 - Wikipedia](https://en.wikipedia.org/wiki/UTF-8)
 
+---
 ### Caesar Box
 - **Module Name**: `caesar_box`
 - **Actions**: `encrypt`, `decrypt`
@@ -230,6 +237,7 @@ add 2 caesar_box decrypt --length=5
 **External References:**
 - [Transportation Cipher - Wikipedia [article not found, consider adding it! ;D]](https://en.wikipedia.org/wiki/Transportation_cipher)
 
+---
 ### Vigenère
 - **Module Name**: `vigenere`
 - **Actions**: `encrypt`, `decrypt`
@@ -254,6 +262,7 @@ add 2 vigenere decrypt --key="KEY"
 - [Vigenère cipher - Wikipedia](https://en.wikipedia.org/wiki/Vigen%C3%A8re_cipher)
 - [Polyalphabetic cipher - Wikipedia](https://en.wikipedia.org/wiki/Polyalphabetic_cipher)
 
+---
 ### Enigma
 - **Module Name**: `enigma`
 - **Actions**: `process` (the process of encryption and decryption is the symmetric same, so only one action is needed)
@@ -277,10 +286,10 @@ Rotors:
 
 | Name    | Wiring map                 | Notch | Description                                                                                                                                                          |
 |---------|----------------------------|-------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| I       | EKMFLGDQVZNTOWYHXUSPAIBRCJ | Q     | The standard first rotor introduced in 1930 for the arly enigma models. Features a singe turnover notch located at letter Q (moving the next wheel from Q to R)      |
+| I       | EKMFLGDQVZNTOWYHXUSPAIBRCJ | Q     | The standard first rotor introduced in 1930 for the early enigma models. Features a singe turnover notch located at letter Q (moving the next wheel from Q to R)     |
 | II      | AJDKSIRUXBLHWTMCQGZNPYFVOE | E     | Introduced alongside rotors I and III, it has its own unique scrambled internal wiring and features a single turnover notch at letter E                              |
 | III     | BDFHJLCPRTXVZNYEIWGAKMUSQO | V     | The third core rotor of the original military set. Its unique wiring maps letters differently from the others, and it's unique turnover notch is located at letter V |
-| IV      | ESOVPZJAYQUIRHXLNFTGKDCMWB | J     | Introduced in December 1938 to increase complexity it brought the choice of rotors from 3 up to 5, featuring a single noth at letter J                               |
+| IV      | ESOVPZJAYQUIRHXLNFTGKDCMWB | J     | Introduced in December 1938 to increase complexity it brought the choice of rotors from 3 up to 5, featuring a single notch at letter J                              |
 | V       | VZBRGITYUPSDNHLXAWMJQOFECK | Z     | Also introduced in December 1938. It completed the standard five-rotor set for the German Army and has its single turnover notch located at letter Z                 |
 | VI      | JPGVOUMFYQBENHZRDKASXLICTW | M, Z  | A special naval rotor introduced in 1939. It features two notches located at M and Z, meaning it forces a turnover twice during a single full rotation               |
 | VII     | NZJHGRCXMYSWBOUFAIVDKPLTQE | M, Z  | Another naval-exclusive rotor with unique internal wiring. Just like Rotor VI, it has two turnover notches located at letters M and Z                                |
@@ -313,6 +322,42 @@ add 1 enigma process --config=./enigma_config.json
 - [Alan Turing - Wikipedia](https://en.wikipedia.org/wiki/Alan_Turing)
 - [Enigma machine - Wikipedia](https://en.wikipedia.org/wiki/Enigma_machine)
 - [Cryptanalysis of the Enigma - Wikipedia](https://en.wikipedia.org/wiki/Cryptanalysis_of_the_Enigma)
+
+---
+### AES
+- **Module Name**: `aes`
+- **Actions**: `encrypt`, `decrypt`
+- **Parameters**: `--key` (all actions, required), `--cipher` (optional, default: `aes-256-cbc`), `--iv` (optional, default: prepended to output)
+
+This module implements the AES (Advanced Encryption Standard) symmetric encryption algorithm, which is widely used for secure data encryption. The `--key` parameter specifies the encryption key, while the `--cipher` parameter allows you to choose the specific AES cipher mode (e.g., `aes-128-cbc`, `aes-192-cbc`, `aes-256-cbc`). The `--iv` parameter allows you to specify an initialization vector (IV) for certain cipher modes; if not provided, a random IV will be generated.
+
+If `--iv` is not provided during encryption, a random IV is generated and prepended to the encrypted output data. During decryption, if `--iv` is omitted, reads the IV from the beginning of the input payload.
+
+Supported AES ciphers:
+Cipher syntax: `aes`+ `-` + `<key size>` + `-` + `<mode>`
+
+| Mode | Ciphers                                     | Key/IV                          | Notes                                                           |
+|------|---------------------------------------------|---------------------------------|-----------------------------------------------------------------|
+| GCM  | `aes-128-gcm`, `aes-192-gcm`, `aes-256-gcm` | 128/192/256-bit key, 12-byte IV | Recommended. Provides encryption + data integrity (16-byte tag) |
+| CBC  | `aes-128-cbc`, `aes-192-cbc`, `aes-256-cbc` | 128/192/256-bit key, 16-byte IV | Legacy standard. Uses PKCS#7 padding. Requires explicit auth    |
+| CTR  | `aes-128-ctr`, `aes-192-ctr`, `aes-256-ctr` | 128/192/256-bit key, 16-byte IV | Stream cipher mode. Fast and parallelizable, no padding needed  |
+| ECB  | `aes-128-ecb`, `aes-192-ecb`, `aes-256-ecb` | 128/192/256-bit key, No IV      | Insecure. Included for testing purposes only                    | 
+
+**Example Usage**:
+- CLI:
+```bash
+./c2p2 aes encrypt --key="mysecretkey123" --cipher=aes-256-cbc --input-file ./input --output-file ./output
+./c2p2 aes decrypt --key="mysecretkey123" --cipher=aes-256-cbc --input-file ./output --output-file ./decrypted
+```
+- TUI:
+```
+add 1 aes encrypt --key="mysecretkey123" --cipher=aes-256-cbc
+add 2 aes decrypt --key="mysecretkey123" --cipher=aes-256-cbc
+```
+
+**External References:**
+- [AES - Wikipedia](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)
+- [Block cipher mode of operation - Wikipedia](https://en.wikipedia.org/wiki/Block_cipher_mode_of_operation)
 
 
 ## Files
@@ -384,6 +429,7 @@ add 2 archive decompress
 - [Comparison of archive formats - Wikipedia](https://en.wikipedia.org/wiki/Comparison_of_archive_formats)
 - [Data compression - Wikipedia](https://en.wikipedia.org/wiki/Data_compression)
 
+---
 ### Exif
 - **Module Name**: `exif`
 - **Actions**: `get`, `remove`, `set`
@@ -436,6 +482,7 @@ add 2 md check --variant=5 --hash="b10a8db164e0754105b7a99be72e3fe5"
 - [MD4 - Wikipedia](https://en.wikipedia.org/wiki/MD4)
 - [MD5 - Wikipedia](https://en.wikipedia.org/wiki/MD5)
 
+---
 ### SHA
 - **Module Name**: `sha`
 - **Actions**: `hash`, `check`

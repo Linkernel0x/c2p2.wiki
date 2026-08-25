@@ -3,7 +3,7 @@
 The software works both in **CLI** and **TUI** modes.
 
 ### CLI
-To use the command line interface, you can run the command using this sintax:
+To use the command line interface, you can run the command using this syntax:
 
 ```bash
 ./c2p2 <module> <action> [--params...] ["input text" | --input-file <path>] [--output-file <path>]
