@@ -137,7 +137,7 @@ add 2 url decode
 - [Uniform Resource Locator - Wikipedia](https://en.wikipedia.org/wiki/Uniform_Resource_Locator)
 
 ## Encryption
-Modules: **[rot13](#rot13)**, **[rot47](#rot47)**, **[rot8000](#rot8000)**, **[caesar_box](#caesar box)**, **[vigenere](#Vigenère)**, **[enigma](#enigma)**, **[aes](#aes)**
+Modules: **[rot13](#rot13)**, **[rot47](#rot47)**, **[rot8000](#rot8000)**, **[caesar_box](#caesar-box)**, **[vigenère](#vigenère)**, **[enigma](#enigma)**, **[aes](#aes)**
 
 ### ROT13
 - **Module Name**: `rot13`
@@ -279,7 +279,7 @@ Here is an example of a configuration file:
   "positions": "AAA",
   "rings": [1, 1, 1],
   "plugboard": ["AF", "BV", "CX", "DW", "EZ"],
-  "reflector": "B"
+  "reflector": "UKW-B"
 }
 ```
 Rotors:
@@ -370,47 +370,53 @@ Modules: **[Archive](#archive)**, **[Exif](#exif)**
 
 This module allows you to compress and decompress files in various formats. The `--format` parameter specifies the compression format to use
 
-Formats supported:
-- `zip`
-- `xar`
-- `zip`
-- `xar`
-- `ar`
-- `ar.svr4`
-- `shar`
-- `shar.dump`
-- `gz`
-- `gzip`
-- `bz2`
-- `bzip2`
-- `xz`
-- `zstd`
-- `lz4`
-- `lzip`
-- `lzma`
-- `lzo`
-- `z`
-- `uu`
-- `uuencode`
-- `grz`
-- `tar.gz`
-- `tgz`
-- `tar.bz2`
-- `tbz2`
-- `tar.xz`
-- `txz`
-- `tar.zst`
-- `tzst`
-- `tar.lz4`
-- `tlz4`
-- `tar.lz`
-- `tar.lzma`
-- `tlz`
-- `tar.lzo`
-- `tar.Z`
-- `cpio.gz`
-- `cpio.xz`
-- `cpio.zst`
+**Formats supported:**
+
+*<small> Pure Archive Formats </small>*
+
+| Format           | Type                         | Default<br/> extension | Notes                                                                                                                                     |
+|------------------|------------------------------|------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
+| `zip`            | Archive + Compression        | .zip                   | The universal cross-platform standard                                                                                                     |
+| `xar`            | Extensible Archive           | .xar                   | eXtensible Archive format. Uses an XML header for metadata. Popularized by Apple for macOS installer packages (.pkg)                      |
+| `ar`             | Traditional Archive          | .ar                    | The classic Unix archiver. Primarily used today to create static libraries (.a files) containing object code                              |
+| `ar.svr4`        | System V Release 4 Archive   | .a / .ar               | A specific Unix System V Release 4 variant of the ar format. Handles longer filenames and uses specific padding rules                     |
+| `shar`           | Shell Archive                | .shar                  | A legacy Unix archive format. It is literally a plain-text Bourne shell script that extracts itself when executed                         |
+| `shar.dump`      | Shar Dump                    | .shar                  | A specialized shar format variant supported by tools like libarchive that leverages uudecode to safely dump binary content                | 
+
+*<small> Pure Compression Formats (Single File Only) </small>*
+
+| Format           | Algorithm          | Default<br/> extension | Notes                                                                                                                                     |
+|------------------|--------------------|------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
+| `gz` / `gzip`    | DEFLATE            | .gz                    | The ubiquitous GNU zip standard. Fast and memory-efficient. Used universally for web traffic and Linux assets                             |
+| `bz2` / `bzip2`  | Burrows-Wheeler    | .bz2                   | Slower than gzip, but achieves higher compression ratios. Now largely superseded by `xz` and `zstd`                                       |
+| `xz`             | LZMA2              | .xz                    | Offers excellent compression ratios, making it the standard for packaging Linux kernels and distros. Slow to compress but fast to extract |
+| `zstd`           | Zstandard (FSE)    | .zst / .zstd           | Developed by meta. Offers a balance between high cimpression ratios and fast speeds                                                       |
+| `lz4`            | LZ4                | .lz4                   | Focused strictly on raw decompression speed over compression size. Widely used in filesystems and live momery compression                 |
+| `lzip`           | LZMA               | .lz                    | A clean, safety-focused implementation of the LZMA algorithm. Includes robust integrity checks for long-term archiving                    |
+| `lzma`           | LZMA               | .lzma                  | The original Lempel-Ziv-Markov chain algorithm format. Replaced in modern pipelines by its superior successor, xz                         |
+| `lzo`            | LZO                | .lzo                   | Real-time compression format optimizing for extreme decompression speeds with near-zero CPU overhead                                      |
+| `z`              | LZW                | .Z                     | The original Unix compress tool format. Now considered legacy and rarely used due to obsolete compression efficiency                      |
+| `grz`            | BWT / Schindler    | .grz                   | A niche, high-performance format created by the experimental command-line compressor GRZip                                                |
+
+*<small> Combined Tar/Cpio & Binary-to-Text Encodings </small>*
+
+| Format             | Type               | Equivalent to | Notes                                                                                                   |
+|--------------------|--------------------|---------------|---------------------------------------------------------------------------------------------------------|
+| `tar.gz` / `tgz`   | Compressed Archive | tar + gzip    | The classic, universal standard for distribution packages across Unix/Linux systems                     |
+| `tar.bz2` / `tbz2` | Compressed Archive | tar + bzip2   | Traditional Unix compression method used when smaller archive sizes than gzip were required             |
+| `tar.xz` / `txz`   | Compressed Archive | tar + xz      | Modern standard for source code releases due to maximum space savings                                   |
+| `tar.zst` / `tzst` | Compressed Archive | tar + zstd    | Rapidly growing standard for package managers (like Arch Linux and Fedora) due to high speed            |
+| `tar.lz4` / `tlz4` | Compressed Archive | tar + lz4     | Used in high-throughput systems or log pipelines where backup speed cannot impact CPU cycles            |
+| `tar.lz`           | Compressed Archive | tar + lzip    | High-reliability data compression combo preferred by the GNU project for some distributions             |
+| `tar.lzma` / `tlz` | Compressed Archive | tar + lzma    | Predecessor to tar.xz. Largely deprecated but still found in older legacy system packages               |
+| `tar.lzo`          | Compressed Archive | tar + lzo     | Often used for streaming backups or live container migrations where low latency is critical             |
+| `tar.Z`            | Compressed Archive | tar + Z       | The historical Unix compressed archive format. Found on legacy systems from the 1980s and 90s           |
+| `cpio.gz`          | Compressed Archive | cpio + gzip   | Standard format for Linux initialization files (initramfs/ initrd) loaded during OS boot routines       |
+| `cpio.xz`          | Compressed Archive | cpio + xz     | Highly compressed variant of cpio used to minimize boot image file footprints                           |
+| `cpio.zst`         | Compressed Archive | cpio + zstd   | Modern boot image format combining tight storage compression with near-instant extraction at startup    |
+| `uu` / `uuencode`  | Bynary to Text     |               | Unix-to-Unix encoding. Translates binary data into safe ASCII characters to safely send files via email |
+
+
 
 **Example Usage**:
 - CLI:
@@ -486,18 +492,22 @@ add 2 md check --variant=5 --hash="b10a8db164e0754105b7a99be72e3fe5"
 ### SHA
 - **Module Name**: `sha`
 - **Actions**: `hash`, `check`
-- **Parameters**: `--variant` (all actions, type: integer, default: "sha256"), `--hash` (`check` action, required, type: string), `--format` (all actions, optional, type: string, default: `hex`)
+- **Parameters**: `--variant` (all actions, type: string, default: "sha256"), `--hash` (`check` action, required, type: string), `--format` (all actions, optional, type: string, default: `hex`)
 
 This module allows you to compute and verify message digests using the SHA family of hash functions. The `--variant` parameter specifies which SHA variant to use. You can also specify the output format of the hash using the `--format` parameter, which can be set to `hex` or `binary`.
 
-Supported SHA variants:
-- `sha1`
-- `sha224`
-- `sha256`
-- `sha384`
-- `sha512`
-- `sha3-256`
-- `sha3-512`
+**Supported SHA variants:**
+
+| SHA variant | Output size         | Block size | Notes                                                                                                                                       |
+|-------------|---------------------|------------|---------------------------------------------------------------------------------------------------------------------------------------------|
+| `sha1`      | 160 bits / 20 bytes | 512 bits   | Legacy & Insecure. Vulnerable to practical collision attacks. Deprecated for any security-critical applications. Only for testing pourposes |
+| `sha224`    | 224 bits / 28 bytes | 512 bits   | Part of the SHA-2 family. A truncated version of SHA-256. Rarely used in modern production environments                                     |
+| `sha256`    | 256 bits / 32 bytes | 512 bits   | Current Standard. Highly secure and universally supported. Widely used in TLS, blockchain (Bitcoin), and digital certificates               |
+| `sha384`    | 384 bits / 48 bytes | 1024 bits  | The most secure of the SHA-2 family. A truncated version of SHA-512. Frequently used in high-security profiles                              |
+| `sha512`    | 512 bits / 64 bytes | 1024 bits  | Part of the SHA-2 family. Extremely secure and often faster than SHA-256 on native 64-bit hardware architectures                            |
+| `sha3-256`  | 256 bits / 32 bytes | 1088 bits  | Based on the Keccak sponge construction. Developed as a structurally diverse backup and alternative to SHA-2                                |
+| `sha3-512`  | 512 bits / 64 bytes | 576 bits   | The highest security variant of the SHA-3 family. Inherently immune to length extension attacks due to its sponge design                    |
+
 
 **Example Usage**:
 - CLI:

@@ -23,6 +23,7 @@ At the bottom of the screen you'll see a command line where you can type command
 - `list` – Lists all available modules
 - `help` – Shows available commands
 - `help <module>` – Shows detailed information about a specific module
+- `clear` – Resets the current pipeline
 - `run` – Executes the current pipeline
 - `import <path>` – Imports a pipeline from a .json file
 - `export <path>` – Exports the current pipeline to a .json file
