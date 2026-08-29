@@ -9,6 +9,8 @@ Modules are divided into different categories:
 - **[Encryption](#encryption)** (and decryption) - everything related to ciphers and cryptography
 - **[Files](#files)** - everything related to file operations
 - **[Hashing](#hashing)** - everything related to hash functions
+- **[Utils](#utils)** - everything related to utilities and miscellaneous tools
+- **[Workflow](#workflow)** - everything related to workflow manipulation and automation
 
 ## Encoding
 Modules: **[base64](#base64)**, **[hex](#hex)**, **[url](#url)**, **[html](#html)**, **[binary](#binary)**
@@ -47,8 +49,8 @@ This module converts input data to and from binary representation, using the pro
 **Example Usage**:
 - CLI:
 ```bash
-./c2p2 binary encode "Hello World" --delimiter=-
-./c2p2 binary decode "01001000-01100101-01101100-01101100-01101111" --delimiter=-
+./c2p2 binary encode "Hello World" --delimiter -
+./c2p2 binary decode "01001000-01100101-01101100-01101100-01101111" --delimiter -
 ./c2p2 binary encode --input-file ./input --output-file ./output
 ```
 - TUI:
@@ -72,8 +74,8 @@ This module converts input data to and from hexadecimal representation, with opt
 **Example Usage**:
 - CLI:
 ```bash
-./c2p2 hex encode "Hello World" --uppercase=true --delimiter=-
-./c2p2 hex decode "48-65-6C-6C-6F-20-57-6F-72-6C-64" --uppercase=true --delimiter=-
+./c2p2 hex encode "Hello World" --uppercase true --delimiter -
+./c2p2 hex decode "48-65-6C-6C-6F-20-57-6F-72-6C-64" --uppercase true --delimiter -
 ./c2p2 hex encode --input-file ./input --output-file ./output
 ```
 - TUI:
@@ -96,8 +98,8 @@ This module converts input data to and from HTML entity encoding, with options f
 **Example Usage**:
 - CLI:
 ```bash
-./c2p2 html encode "Hello World" --format=0
-./c2p2 html decode "&lt;div&gt;Hello World&lt;/div&gt" --format=0
+./c2p2 html encode "Hello World" --format 0
+./c2p2 html decode "&lt;div&gt;Hello World&lt;/div&gt" --format 0
 ./c2p2 html encode --input-file ./input --output-file ./output
 ```
 - TUI:
@@ -149,10 +151,9 @@ This module implements the ROT13 cipher, which is a simple Caesar letter substit
 **Example Usage**:
 - CLI:
 ```bash
-./c2p2 rot13 encrypt "Hello World" --shift=13
-./c2p2 rot13 decrypt "Uryyb Jbeyq" --shift=13
-./c2p2 rot13 encrypt --input-file ./input --output-file ./
-./c2p2 rot13 decrypt --input-file ./input --output-file ./
+./c2p2 rot13 encrypt "Hello World" --shift 13
+./c2p2 rot13 decrypt "Uryyb Jbeyq" --shift 13
+./c2p2 rot13 encrypt --input-file ./input --output-file ./output
 ```
 - TUI:
 ```
@@ -175,8 +176,8 @@ This module implements an evolution of the ROT13 cipher: the ROT47 cipher, which
 **Example Usage**:
 - CLI:
 ```bash
-./c2p2 rot47 encrypt "Hello World" --shift=47
-./c2p2 rot47 decrypt "w6==@ (@C=5" --shift=47
+./c2p2 rot47 encrypt "Hello World" --shift 47
+./c2p2 rot47 decrypt "w6==@ (@C=5" --shift 47
 ./c2p2 rot47 encrypt --input-file ./input --output-file ./output
 ```
 - TUI:
@@ -224,8 +225,8 @@ This module implements the Caesar Box cipher, a transportation cipher used in th
 **Example Usage**:
 - CLI:
 ```bash
-./c2p2 caesar_box encrypt "Hello" --length=5
-./c2p2 caesar_box decrypt "Hleol" --length=5
+./c2p2 caesar_box encrypt "Hello" --length 5
+./c2p2 caesar_box decrypt "Hleol" --length 5
 ./c2p2 caesar_box encrypt --input-file ./input --output-file ./output
 ```
 - TUI:
@@ -248,8 +249,8 @@ This module implements the Vigenère cipher, a more complex version of the caesa
 **Example Usage**:
 - CLI:
 ```bash
-./c2p2 vigenere encrypt "Hello World" --key="KEY"
-./c2p2 vigenere decrypt "Rijvs Uyvjn" --key="KEY"
+./c2p2 vigenere encrypt "Hello World" --key "KEY"
+./c2p2 vigenere decrypt "Rijvs Uyvjn" --key "KEY"
 ./c2p2 vigenere encrypt --input-file ./input --output-file ./output
 ```
 - TUI:
@@ -310,7 +311,7 @@ Reflectors:
 **Example Usage**:
 - CLI:
 ```bash
-./c2p2 enigma process --config=./enigma_config.json --input-file ./input --output-file ./output
+./c2p2 enigma process --config ./enigma_config.json --input-file ./input --output-file ./output
 ```
 - TUI:
 ```
@@ -346,8 +347,8 @@ Cipher syntax: `aes`+ `-` + `<key size>` + `-` + `<mode>`
 **Example Usage**:
 - CLI:
 ```bash
-./c2p2 aes encrypt --key="mysecretkey123" --cipher=aes-256-cbc --input-file ./input --output-file ./output
-./c2p2 aes decrypt --key="mysecretkey123" --cipher=aes-256-cbc --input-file ./output --output-file ./decrypted
+./c2p2 aes encrypt --key "mysecretkey123" --cipher aes-256-cbc --input-file ./input --output-file ./output
+./c2p2 aes decrypt --key "mysecretkey123" --cipher aes-256-cbc --input-file ./output --output-file ./decrypted
 ```
 - TUI:
 ```
@@ -416,12 +417,10 @@ This module allows you to compress and decompress files in various formats. The 
 | `cpio.zst`         | Compressed Archive | cpio + zstd   | Modern boot image format combining tight storage compression with near-instant extraction at startup    |
 | `uu` / `uuencode`  | Bynary to Text     |               | Unix-to-Unix encoding. Translates binary data into safe ASCII characters to safely send files via email |
 
-
-
 **Example Usage**:
 - CLI:
 ```bash
-./c2p2 archive compress --format=zip --filename=archive --input-file ./input --output-file ./output
+./c2p2 archive compress --format zip --filename archive --input-file ./input --output-file ./output
 ./c2p2 archive decompress --input-file ./archive.zip --output-file ./output
 ```
 - TUI:
@@ -474,13 +473,12 @@ The `check` action returns the input if the provided hash matches the computed h
 **Example Usage**:
 - CLI:
 ```bash
-./c2p2 md hash --variant=5 "Hello World" --format=binary
-./c2p2 md check --variant=5 "Hello World" --hash="b10a8db164e0754105b7a99be72e3fe5"
-./c2p2 md hash --variant=4 --input-file ./input --output-file ./output 
+./c2p2 md hash --variant 5 "Hello World" --format binary
+./c2p2 md check --variant 5 "Hello World" --hash "b10a8db164e0754105b7a99be72e3fe5"
 ```
 - TUI:
 ```
-add 1 md hash --variant=
+add 1 md hash --variant=5
 add 2 md check --variant=5 --hash="b10a8db164e0754105b7a99be72e3fe5"
 ```
 
@@ -525,3 +523,195 @@ add 3 sha hash --variant=sha512 --input-file ./input --output-file ./output
 
 **External References:**
 - [SHA - Wikipedia](https://en.wikipedia.org/wiki/Secure_Hash_Algorithms)
+
+## Utils
+Modules: **[morse](#morse)**, **[textutils](#textutils)**, **[random](#random)**
+
+### Morse
+- **Module Name**: `morse`
+- **Actions**: `encode`, `decode`
+- **Parameters**: `--audio-output` (`encode`, optional, type: string), `--format` (`encode`, optional, type: string, default: "standard"), `--wpm` (`encode` with `--audio-output`, optional, type: integer, default: 20), `--frequency` (`encode` with `--audio-output`, optional, type: integer, default: 700)
+
+This module allows you to convert text to Morse code and vice versa. It also provides options for audio output and different Morse code styles in encoding mode.
+
+You can format the encoded morse code in different ways:
+- **standard**: Uses dots (.) and dashes (-) to represent Morse code symbols, with spaces between letters and slashes (/) between words
+- **raw**: Uses bits to represent the code, `1` for dots, `111` for dashes, `0` for intra-character gaps, `000` for inter-character gaps, and `0000000` for inter-word gaps, according to ITU standards
+- **pretty**: Uses dots (•) and dashes (–) to represent Morse code symbols, with spaces between letters and slashes (/) between words
+- **bitfiled**: Represents the code as 2-bit fields, where `01` is a dot, `11` is a dash, `00` is an intra-character gap, `10` is an inter-word gap (not an international standard)
+
+By specifying the `--audio-output` parameter, every time the Pipeline is run the module generates a WAV audio file of the Morse code (that means that in TUI mode the WAV file will be generated even if you don't send the `run` command). You can also adjust the speed (words per minute) and frequency of the audio output.
+This is only available when the `encode` action is used.
+
+**Example Usage**:
+- CLI:
+```bash
+./c2p2 morse encode "Hello World" --format standard --audio-output ./output.wav --wpm 20 --frequency 700
+./c2p2 morse decode ".-- . .-.. -.-. --- -- . / - --- / -.-. ..--- .--. ..---"
+./c2p2 morse encode --input-file ./input --output-file ./output
+```
+- TUI:
+```
+add 1 morse encode --format=standard --audio-output=./output.wav --wpm=20 --frequency=700
+add 2 morse decode
+```
+
+**External References:**
+- [Morse code - Wikipedia](https://en.wikipedia.org/wiki/Morse_code)
+- [WAV file format - Wikipedia](https://en.wikipedia.org/wiki/WAV)
+
+---
+### Textutils
+- **Module Name**: `textutils`
+- **Actions**: `transform`
+- **Parameters**: *see table below* (every parameter is optional and doesn't have a default value)
+
+| Parameter    | Values                                                        | Description                                                                                                                 |
+|--------------|---------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------|
+| `--replace`  | `<target>:<replacement>`                                      | Replaces all occurrences of the target string with the specified replacement                                                |
+| `--remove`   | `whitespaces`, `punctation`, `digits`, `letters`              | Removes specified character types (whitespace, punctuation marks, digits, or letters) from the text                         |
+| `--case`     | `lower`, `upper`, `title`, `swap`, `snake_case`, `kebab-case` | Converts the text casing to the selected format (lowercase, uppercase, title case, swapped case, snake_case, or kebab-case) |
+| `--order`    | `reverse`, `sort`, `sort_desc`, `mirror`, `shuffle`           | Reorders characters or lines by reversing, sorting alphabetically, sorting descending, mirroring, or shuffling randomly     |
+| `--trim`     | `left`, `right`, `both`                                       | Trims leading, trailing, or both sides of whitespace from the text                                                          |
+| `--truncate` | `<positive integer>`                                          | Truncates the text to a maximum specified character length                                                                  |
+| `--pad`      | `<positive integer>`                                          | Pads the text with spaces to reach a minimum specified character length                                                     |
+
+This module provides various text processing utilities, allowing you to manipulate and transform text in different ways.
+
+**Example Usage**:
+- CLI:
+```bash
+./c2p2 textutils transform --replace "old:new" --remove whitespaces --case lower
+```
+- TUI:
+```
+add 1 textutils transform --replace="old:new" --remove=whitespaces --case lower
+```
+
+**External References:**
+- [String manipulation - Wikipedia](https://en.wikipedia.org/wiki/String_manipulation)
+
+---
+### Random
+- **Module Name**: `random`
+- **Actions**: `uuid`, `bytes`, `token`
+- **Parameters**: `--size` (all actions, optional, type: integer, default: 32), `--charset` (`token` action, optional, type: see below, default: `alphanumeric`), `--seed` (all action, optional, type: integer, default: no)
+
+This module provides utilities for generating random data, including UUIDs, random bytes, and random tokens. The `--size` parameter specifies the size of the generated data in bytes or characters. The `--charset` parameter allows you to specify the character set for token generation:
+- `alphanumeric` = "`abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789`"
+- `alphabetic` = "`abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ`"
+- `numeric` = "`0123456789abcdef`"
+- `hex` = "`0123456789`"
+- `ASCII` = "` !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_abcdefghijklmnopqrstuvwxyz{|}~`")
+and the `--seed` parameter allows you to set a seed for reproducible random data generation, if no seed is provided a cryptographically output is generated (CSPRNG).
+
+**Example Usage**:
+- CLI:
+```bash
+./c2p2 random uuid --size 16
+./c2p2 random token --size 64 --charset alphabetic
+```
+- TUI:
+```
+add 1 random uuid --size=16
+add 2 random token --size=64 --charset=alphabetic
+```
+
+**External References:**
+- [Random number generation - Wikipedia](https://en.wikipedia.org/wiki/Random_number_generation)
+- [UUID - Wikipedia](https://en.wikipedia.org/wiki/Universally_unique_identifier)
+- [Cryptographically secure pseudorandom number generator - Wikipedia](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator)
+
+
+## Workflow
+Modules: **[breakpoint](#breakpoint)**, **[check](#check)**, **[copy](#copy)**, **[delay](#delay)**
+
+These modules are intended to be used in pipelines.
+
+### Breakpoint
+- **Module Name**: `breakpoint`
+- **Actions**: `process`, `gentle`
+- **Parameters**: None
+
+This module allows you to introduce breakpoints in your pipeline, stopping the execution from supering the step. The `process` action will stop the execution showing an error, while the `gentle` action will stop it but will show the output of the previous step.
+
+This is useful for debugging and testing your pipelines or for preventing the execution of huge operations from repeatedly running while editing the pipeline or the input field.
+
+**Example Usage**:
+- CLI:
+In CLI mode, without executing imported pipelines, it's useless.
+- TUI:
+```
+add 1 breakpoint process
+add 2 breakpoint gentle
+```
+
+**External References:**
+- [Breakpoint - Wikipedia](https://en.wikipedia.org/wiki/Breakpoint)
+
+---
+### Check
+- **Module Name**: `check`
+- **Actions**: `is`, `is_not`, `size`, `size_not`
+- **Parameters**: `--value` (all actions, required, type: string or integer), `--type` (all actions, required, type: string)
+
+This module performs condition checks on the input data in the pipeline. If the condition succeeds, the input data is passed unchanged to the next module. If the condition fails, the module halts execution with an error message.
+
+Actions:
+- `is` / `is_not**`: Compares the input data against `--value`. The `--type` parameter specifies how `--value` is interpreted:
+- `size` / `size_not**`: Validates the byte size of the input data against the integer value provided in `--value`. The `--type` parameter defines the logic rule using a prefix mode (`&` for ALL, `|` for ANY) followed by comparison operators (`>`, `<`, `=`, `*` for multiple/modulus):
+
+Parameters:
+- `--value`: The value to compare against the input data. For `is` and `is_not`, this can be a string or a path to a file. For `size` and `size_not`, this must be an integer.
+- `--type`: For `is` and `is_not` defines the value type (`string` or `path`). For `size` and `size_not`, defines the comparison logic, and it's structured as follows: `<logical operator><comparison operator>`. The logical operator can be `&` (AND -> all comparisons must be true) or `|` (OR -> at least one must be true), and the comparison operator can be `>`, `<`, `=`, or `*` (multiple of).
+- 
+**Example Usage**:
+- CLI:
+```bash
+./c2p2 check is --value "Hello World" --type string
+./c2p2 check size --value 1024 --type "&>"
+```
+- TUI:
+```
+add 1 check is --value="Hello World" --type=string
+add 2 check size --value=1024 --type=&>
+```
+
+**External References:**
+* [Assertion (software development) - Wikipedia](https://en.wikipedia.org/wiki/Assertion_(software_development))
+
+---
+### Copy
+* **Module Name**: `copy`
+* **Actions**: `process`
+* **Parameters**: `--file` (all actions, required, type: string)
+
+This module asynchronously writes a copy of the incoming pipeline data to the specified file path while passing the input through unchanged to the next step.
+
+**Example Usage**:
+- CLI:
+```bash
+./c2p2 copy process --file ./backup.txt
+```
+- TUI:
+```
+add 1 copy process --file=./backup.txt
+```
+
+---
+### Delay
+* **Module Name**: `delay`
+* **Actions**: `process`
+* **Parameters**: `--ms` (all actions, required, type: non-negative integer)
+
+This module pauses the pipeline execution for a specified duration in milliseconds before passing the input data unchanged to the next step.
+
+**Example Usage**:
+- CLI:
+```bash
+./c2p2 delay process --ms 1000
+```
+- TUI:
+```
+add 1 delay process --ms=1000
+```
